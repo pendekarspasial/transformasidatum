@@ -1,11 +1,19 @@
-# Geodesy Transform Lab v4.0
+# Geodesy Transform Lab v5.0
 
 Laboratorium interaktif transformasi koordinat 3D untuk pembelajaran Jaring Kontrol Geodesi. Berjalan offline dengan HTML, CSS, dan JavaScript tanpa pustaka eksternal.
 
 ## Jalankan atau deploy
 Buka `index.html` dengan browser. Untuk GitHub Pages, letakkan `index.html`, `.nojekyll`, `README.md`, dan `test.cjs` di root repository. Aktifkan Settings → Pages → Deploy from a branch → main → /(root). Bila memperbarui versi lama, ganti file tersebut pada repository yang sama.
 
-## Perubahan v4.0
+## Perubahan v5.0
+- Setiap langkah memiliki panel Laboratorium visual; buka panel untuk melihat 3D, heatmap matriks, atau grafik sesuai tahap. Plot menggunakan Canvas 2D dengan proyeksi ortografis koordinat 3D dan navigasi azimut, elevasi, zoom, serta pan (Shift + tarik).
+- Visualisasi spasial: titik sumber/target, vektor selisih, sensitivitas kolom desain A/B, centroid, normalisasi, bobot, tahapan transformasi, residual dan titik hasil. Klik titik untuk koordinat. Faktor pembesaran panah ditampilkan. Koordinat dari sistem berbeda dibandingkan secara numerik, bukan sebagai perpindahan geografis.
+- Heatmap matriks: pilih matriks dan skala warna per kolom atau global; klik sel untuk inspektor. Pada N, ruas kanan, beta dan uji ortogonalitas, tersedia penjelajah hasil kali dalam dengan jumlah kumulatif. Warna bukan ukuran fisik atau ketelitian.
+- Transformasi penuh dianimasikan dengan quaternion; model Bursa–Wolf linear dianimasikan sebagai perubahan rotasi orde pertama, tambahan skala, lalu translasi. Hasil akhir tetap menggunakan solver v4.0.
+- Visualisasi dibatasi 500 titik per kelompok dan heatmap 120 baris; tabel dan ekspor tetap mengikuti data lengkap. Visualisasi tidak disisipkan ke XLSX. Workbook formula aktif v4.0 tetap dipertahankan.
+- Uji regresi numerik Node lulus. Chromium headless menguji seluruh tahap keempat metode, kontrol heatmap, inspektor, dan ekspor contoh Bursa–Wolf. Excel desktop dan deployment GitHub Pages belum diuji.
+
+## Perubahan v4.0 (dipertahankan)
 - Rumus tutorial menggunakan MathML native: pecahan bertingkat, akar dengan garis radikal, batas penjumlahan, indeks, transpose dan turunan parsial; tanpa CDN atau paket font. Gunakan browser mutakhir (Chrome/Edge 109+, Firefox, Safari modern).
 - Normalisasi linear dipecah menjadi 4A–4H: bobot, centroid, koordinat terpusat, jarak kuadrat dan q, koordinat u, selisih terpusat, matriks B, pembobotan. Inspektor setiap koefisien B memperlihatkan ketiga komponen u dari koordinat asal sebelum menurunkan persamaan.
 - Similaritas penuh juga menampilkan koordinat sumber/target ternormalisasi sebelum H, dan bentuk simbolik K berupa grid 4 × 4.
