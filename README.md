@@ -1,0 +1,29 @@
+# Geodesy Transform Lab v4.0
+
+Laboratorium interaktif transformasi koordinat 3D untuk pembelajaran Jaring Kontrol Geodesi. Berjalan offline dengan HTML, CSS, dan JavaScript tanpa pustaka eksternal.
+
+## Jalankan atau deploy
+Buka `index.html` dengan browser. Untuk GitHub Pages, letakkan `index.html`, `.nojekyll`, `README.md`, dan `test.cjs` di root repository. Aktifkan Settings → Pages → Deploy from a branch → main → /(root). Bila memperbarui versi lama, ganti file tersebut pada repository yang sama.
+
+## Perubahan v4.0
+- Rumus tutorial menggunakan MathML native: pecahan bertingkat, akar dengan garis radikal, batas penjumlahan, indeks, transpose dan turunan parsial; tanpa CDN atau paket font. Gunakan browser mutakhir (Chrome/Edge 109+, Firefox, Safari modern).
+- Normalisasi linear dipecah menjadi 4A–4H: bobot, centroid, koordinat terpusat, jarak kuadrat dan q, koordinat u, selisih terpusat, matriks B, pembobotan. Inspektor setiap koefisien B memperlihatkan ketiga komponen u dari koordinat asal sebelum menurunkan persamaan.
+- Similaritas penuh juga menampilkan koordinat sumber/target ternormalisasi sebelum H, dan bentuk simbolik K berupa grid 4 × 4.
+- Ekspor XLSX tetap berupa formula aktif dengan referensi sel; penjelasan matematika di sel Excel merupakan teks biasa, sedangkan tampilan pecahan/radikal MathML tersedia pada web.
+
+## Penggunaan
+1. Masukkan titik sekutu, bobot, dan titik baru; pilih metode, konvensi, serta pengaturan.
+2. Submit. Klik tahap pada alur horizontal, lalu klik angka pada tabel. Inspektor menampilkan data sumber, persamaan, turunan parsial tiap suku, substitusi, dan hasil. Untuk perkalian matriks, setiap hasil kali yang bersesuaian dijabarkan; untuk QR dan Jacobi, tersedia penelusuran refleksi/pivot.
+3. Pilih Final dan ekspor Excel. Workbook berisi formula aktif dengan referensi antarsheet, nilai cache, serta hasil akhir hijau. Data inti pada 01 Input dapat diedit, dengan jumlah titik tetap.
+
+## Metode dan batasan
+- Bursa–Wolf linear: tujuh parameter, position vector atau coordinate frame. Aproksimasi sudut dan skala kecil; jangan anggap hasil rotasi besar valid.
+- Translasi 3D, translasi + skala, dan similaritas rotasi penuh quaternion Horn.
+- Web dan Excel menggunakan sistem ternormalisasi untuk metode linear. Excel menampilkan setiap refleksi Householder, invers segitiga, β melalui QR dan pembanding persamaan normal; perbedaan kecil akibat pembulatan dimungkinkan.
+- Rotasi penuh: Excel memuat seluruh sweep/pivot Jacobi sesuai jumlah iterasi yang benar-benar dilakukan saat Submit. Jika koordinat diubah, cek konvergensi akhir pada sheet Jacobi. Ekspor ulang bila diperlukan. Jumlah baris, model, konvensi, dan jumlah sweep tidak otomatis berubah di workbook.
+- Validasi rank/geometri, peringatan model, dan metadata teks merupakan snapshot saat Submit. Jika data berubah secara material, jalankan ulang aplikasi untuk validasi. Residual mengukur kecocokan internal, bukan akurasi independen.
+- Inspektor membatasi rincian operasi yang sangat panjang; workbook memiliki formula yang merujuk seluruh data. Excel tidak menggunakan macro.
+- Data UAS 2022 asli dan skenario tanda tetap terpisah; koreksi tanda adalah asumsi.
+
+## Uji numerik
+`node test.cjs` (tanpa dependensi). Pada v4.0, uji numerik regresi lulus. Chromium menguji navigasi semua tahap, render pecahan/akar, inspektor, dan ekspor empat metode serta konvensi alternatif. File XLSX diperiksa struktur ZIP/XML dan jumlah formula. Mesin perhitungan Excel v3 dipertahankan; Microsoft Excel desktop belum diuji langsung pada v4.0.
